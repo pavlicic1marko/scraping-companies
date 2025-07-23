@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 
 async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
     BASE_URL = "https://www.companywall.rs"
-    url = BASE_URL + '/firma/ccfg-doo/MMxxEskvR'
+    url = BASE_URL + '/firma/gradnja/MMfpw0TR'
     keys_to_find = [
         "Broj zaposlenih",
         "Ukupni prihodi",
@@ -35,6 +35,7 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
         browser = await p.chromium.launch(headless=False, proxy=proxy)
         context = await browser.new_context(ignore_https_errors=True)
         page = await context.new_page()
+        await page.set_extra_http_headers({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36"})
         await page.goto(url, wait_until="load", timeout=120000)
 
         await page.wait_for_selector("#main-content")
@@ -102,4 +103,3 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
         print(results)
     return results
 
-print(asyncio.run(get_financial_and_employee_data({'server': 'http://57.129.81.201:8080'})))
