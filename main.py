@@ -5,7 +5,7 @@ from create_excel import  append_data_to_excel
 from search_for_companies import get_first_company_link
 from search_go_to_first_scrape import get_first_company_data
 
-company_names=['Novi Kopaonik doo']
+company_names=['Forest Hill Development DOO']
 for company_name in company_names:
     try:
         proxy = asyncio.run(get_https_proxies())
