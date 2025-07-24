@@ -42,8 +42,8 @@ async def get_https_proxies():
 
         await browser.close()
         https_proxies=format_proxies(https_proxies)
-        print(https_proxies[0])
-        return https_proxies[0]
+        proxy_number=9
+        print(https_proxies[proxy_number])
+        return https_proxies[proxy_number]
 
-asyncio.run(get_https_proxies())
 
