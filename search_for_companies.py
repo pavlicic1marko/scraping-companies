@@ -1,9 +1,7 @@
-## Getting company information from companywall
 from playwright.async_api import async_playwright
 import urllib.parse
-proxy = {'server': 'http://45.133.74.101:8888'}
 
-async def get_first_company_link(company_name: str) -> str | None:
+async def get_first_company_link(company_name: str, proxy) -> str | None:
     base_url = "https://www.companywall.rs/pretraga"
     query_params = {
         "n": company_name,
@@ -29,9 +27,4 @@ async def get_first_company_link(company_name: str) -> str | None:
         return first_link
 
 
-# Example usage:
-import asyncio
 
-company = "CCFG DOO"
-link = asyncio.run(get_first_company_link(company))
-print(link)

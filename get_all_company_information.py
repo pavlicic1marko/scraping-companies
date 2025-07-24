@@ -3,9 +3,9 @@ import asyncio
 from playwright.async_api import async_playwright
 
 
-async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
+async def get_financial_and_employee_data( proxy,company_path) -> dict[str, str | None]:
     BASE_URL = "https://www.companywall.rs"
-    url = BASE_URL + '/firma/gradnja/MMfpw0TR'
+    url = BASE_URL + company_path #'/firma/gradnja/MMfpw0TR'
     keys_to_find = [
         "Broj zaposlenih",
         "Ukupni prihodi",
@@ -17,6 +17,7 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
         "Dugoročne obaveze",
         "Ebitda",
         "Prosečna bruto plata po zaposlenom",
+        "Naziv",
         "PIB",
         "MB",
         "Datum osnivanja",
@@ -27,6 +28,7 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
         "Email",
         "Vlasnik",
         "Zastupnik",
+        "WEB",
     ]
 
     results = {key: None for key in keys_to_find}
@@ -35,6 +37,7 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
         browser = await p.chromium.launch(headless=False, proxy=proxy)
         context = await browser.new_context(ignore_https_errors=True)
         page = await context.new_page()
+        page.set_default_timeout(80000)
         await page.set_extra_http_headers({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36"})
         await page.goto(url, wait_until="load", timeout=120000)
 
@@ -99,6 +102,7 @@ async def get_financial_and_employee_data( proxy) -> dict[str, str | None]:
                     elif "zastupnik" in label:
                         results["Zastupnik"] = value
 
+        await asyncio.sleep(5)
         await browser.close()
         print(results)
     return results
