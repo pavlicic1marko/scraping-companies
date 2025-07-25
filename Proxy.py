@@ -9,7 +9,13 @@ def format_proxies(proxy_list):
             "server": f"http://{ip}:{port}",
         }
         proxies.append(proxy_entry)
-    return proxies
+
+        #return only for ports 80 and 8080
+        filtered = [
+            proxy for proxy in proxies
+            if proxy['server'].endswith(':80') or proxy['server'].endswith(':8080')
+        ]
+    return filtered
 
 async def get_https_proxies():
     async with async_playwright() as p:
@@ -37,13 +43,15 @@ async def get_https_proxies():
                 port = (await port_td.text_content()).strip() if port_td else ''
 
                 https_proxies.append((ip, port))
-                if len(https_proxies) == 10:
+                if len(https_proxies) == 20:
                     break
 
         await browser.close()
         https_proxies=format_proxies(https_proxies)
-        proxy_number=9
-        print(https_proxies[proxy_number])
+        proxy_number=0
+        print(https_proxies,https_proxies[proxy_number])
         return https_proxies[proxy_number]
 
+if __name__ == '__main__':
+    print(asyncio.run(get_https_proxies()))
 

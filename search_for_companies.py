@@ -1,3 +1,5 @@
+import asyncio
+
 from playwright.async_api import async_playwright
 import urllib.parse
 
@@ -16,6 +18,10 @@ async def get_first_company_link(company_name: str, proxy) -> str | None:
 
         # Wait for the tabContent element containing search results
         await page.wait_for_selector("#tabContent")
+
+        #randomize script
+        await asyncio.sleep(1,10)
+
 
         # Select the first <a> inside the first panel with the search result link
         first_link = await page.eval_on_selector(
