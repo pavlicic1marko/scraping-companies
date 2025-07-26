@@ -11,10 +11,12 @@ async def get_first_company_data(company_name: str, proxy) -> dict | None:
     search_url = base_url + "?" + urllib.parse.urlencode(query_params)
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=False, proxy=proxy)
-        context = await browser.new_context(ignore_https_errors=True)  # <-- ignore SSL errors here
+        browser = await p.chromium.launch(headless=False, proxy=proxy,args=["--start-maximized"])
+        context = await browser.new_context(ignore_https_errors=True,no_viewport=True)  # <-- ignore SSL errors here
         page = await context.new_page()
-        await page.set_extra_http_headers({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36"})
+        page.set_default_timeout(90000)
+
+        await page.set_extra_http_headers({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.198 Safari/537.36"},)
         await page.goto(search_url, wait_until="load", timeout=120000)
 
         # Wait for the tabContent element containing search results
@@ -111,7 +113,14 @@ async def get_first_company_data(company_name: str, proxy) -> dict | None:
                     elif "zastupnik" in label:
                         results["Zastupnik"] = value
 
-        await asyncio.sleep(5)
+        #cleanup
+        suffix = "\n Prikaži sve"
+        email = results.get("Email", "")
+        if email != None:
+            if email.endswith(suffix):
+                results["Email"] = email[:-len(suffix)]
+
+        await asyncio.sleep(3)
         await browser.close()
         print(results)
     return results
