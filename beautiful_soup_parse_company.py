@@ -1,4 +1,7 @@
+import re
+
 from bs4 import BeautifulSoup
+from email_validator import validate_email, EmailNotValidError
 
 from create_excel import append_data_to_excel
 
@@ -76,8 +79,35 @@ def get_financial_and_employee_data_from_html(filename: str) -> dict[str, str | 
                     results["Vlasnik"] = value
                 elif "zastupnik" in label:
                     results["Zastupnik"] = value
+    #clean email
+    raw = results["Email"]
+    if raw is not None:
+        pattern = r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?=[^a-zA-Z]|$)"
+        candidates = re.findall(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", raw)
+        clean = []
+        for c in candidates:
+            # Try ever-shortening the string until it's a valid email
+            for i in range(len(c), 0, -1):
+                try:
+                    v = validate_email(c[:i])
+                    clean.append(v.email)
+                    break
+                except EmailNotValidError:
+                    continue
 
-    print(results)
+        print(clean)
+        results["Email"]=clean[0]
+
+    #get better company name
+    company_name_tag = soup.find('h1', {'itemprop': 'name'})
+
+    if company_name_tag:
+        company_name = company_name_tag.text.strip()
+        print("Naziv kompanije:", company_name)
+        results["Naziv"] = company_name
+    else:
+        print("Naziv kompanije nije pronađen.")
+
     return results
 
 if __name__ == "__main__":

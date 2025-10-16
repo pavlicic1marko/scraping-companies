@@ -1,5 +1,4 @@
 import asyncio
-import random
 
 from playwright.async_api import async_playwright
 
@@ -49,7 +48,7 @@ async def get_https_proxies():
 
         await browser.close()
         https_proxies=format_proxies(https_proxies)
-        random_proxy = https_proxies[0]
+        random_proxy = https_proxies[2]
         print(https_proxies)
         print("proxy to use:",random_proxy)
         return random_proxy

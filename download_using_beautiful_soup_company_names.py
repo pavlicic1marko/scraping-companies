@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 # Učitaj HTML iz fajla ili stringa (ovde stavljen primer kao string)
-with open("companies_ns2.html", "r", encoding="utf-8") as file:
+with open("beograd3.html", "r", encoding="utf-8") as file:
     html = file.read()
 
 # Parsiranje HTML-a

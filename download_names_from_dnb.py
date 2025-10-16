@@ -2,8 +2,9 @@ import asyncio
 
 from playwright.sync_api import sync_playwright
 
+
 def scrape_companies_with_playwright(base_url, page_number):
-    with sync_playwright() as p:
+     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
         context = browser.new_context()
         page = context.new_page()
@@ -53,5 +54,5 @@ def scrape_companies_with_playwright(base_url, page_number):
 
 if __name__ == '__main__':
     url = 'https://www.dnb.com/business-directory/company-information.construction.rs.html'
-    page_number = 1
-    print(asyncio.run(scrape_companies_with_playwright(url,page_number)))
+    page_number =2
+    print(scrape_companies_with_playwright(url, page_number))
